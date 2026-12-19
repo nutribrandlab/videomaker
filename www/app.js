@@ -463,7 +463,8 @@ function estado(texto, fracao) {
 async function salvarVideo(bytes, nome) {
   if (!nativo) {
     const url = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
-    return { url, onde: "Downloads do navegador" };
+    // no Windows (app do PC) o vídeo vai sozinho para Vídeos › Videomaker
+    return { url, onde: window.videomakerPC ? "Vídeos › Videomaker" : "Downloads do navegador" };
   }
   const caminho = "Videomaker/" + nome;
   try {
@@ -515,8 +516,14 @@ function mostrarPronto(nome, salvo) {
     a.href = salvo.url;
     a.download = nome;
     a.textContent = "⬇️ Baixar";
-    linha.appendChild(a);
     a.click();
+    if (window.videomakerPC) {
+      const p = document.createElement("button");
+      p.className = "botao";
+      p.textContent = "📂 Abrir a pasta";
+      p.addEventListener("click", () => window.videomakerPC.abrirPasta());
+      linha.appendChild(p);
+    } else linha.appendChild(a);
   }
   li.append(n, onde, linha);
   $("prontos").prepend(li);

@@ -1,0 +1,59 @@
+# Videomaker para Windows: o GitHub monta o .exe sozinho. Nada usa o computador da Su.
+# Link fixo para baixar (precisa estar logada no GitHub):
+#   https://github.com/nutribrandlab/videomaker/releases/download/videomaker-pc/Videomaker.exe
+name: Montar EXE (Windows)
+
+on:
+  push:
+    branches: [main, pc-duet]
+  workflow_dispatch: # botão "Run workflow" para montar quando quiser
+
+permissions:
+  contents: write # para pôr o .exe na página de download (Releases)
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # o nº da versão é a contagem de pontos salvos
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pc/package-lock.json
+
+      - name: Peças do app do PC
+        working-directory: pc
+        run: npm ci
+
+      - name: Copiar a mesma tela do celular e escrever a versão
+        working-directory: pc
+        run: |
+          cp -r ../www ./www
+          N=$(git rev-list --count HEAD); D=$(TZ=America/Sao_Paulo date +%d/%m/%Y)
+          echo "nº $N · $D · versão Duet · Windows" > www/versao.txt
+
+      - name: Testar a tela e o motor de vídeo num Windows de verdade
+        working-directory: pc
+        run: npx electron . --teste
+
+      - name: Montar o .exe
+        working-directory: pc
+        run: npx electron-builder --win portable --x64 --publish never
+
+      - name: Pôr na página de download (link fixo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view videomaker-pc >/dev/null 2>&1 || gh release create videomaker-pc --target "$GITHUB_SHA" --title "Videomaker para Windows" --notes "O .exe mais novo do Videomaker (versão Duet)."
+          gh release upload videomaker-pc pc/dist/Videomaker.exe --clobber
+          N=$(git rev-list --count HEAD); D=$(TZ=America/Sao_Paulo date +%d/%m/%Y)
+          { echo "## Versão nº $N · $D · versão Duet · Windows"; echo; echo "Baixe o **Videomaker.exe** abaixo e abra com dois cliques. Não precisa instalar."; echo; echo "Se o Windows mostrar \"O Windows protegeu o computador\", clique em **Mais informações** e depois em **Executar assim mesmo**. Esse aviso aparece porque o app é novo e não tem assinatura paga da Microsoft."; echo; echo "Os vídeos prontos vão para **Vídeos › Videomaker**."; echo; echo "### O que mudou por último"; git log -12 --no-merges --format='- %s (%ad)' --date=format:%d/%m; } > notas.md
+          gh release edit videomaker-pc --title "Videomaker Windows nº $N · $D" --notes-file notas.md
