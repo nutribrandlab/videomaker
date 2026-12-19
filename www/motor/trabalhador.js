@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 /* Videomaker da Su (versão Duet): roda o FFmpeg (WebAssembly) fora da tela principal.
    Mesma ideia do Cortador de vídeo da Su. O vídeo original nunca é alterado.
    Mensagens: {id, type, data} -> {id, type:'ok'|'err'|'progress'|'loading', data} */

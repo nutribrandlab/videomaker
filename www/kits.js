@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Videomaker da Su (versão Duet) · kits de marca
 // Um kit junta tudo de uma marca: cores, fontes, logo, topo e legenda.
 // O vídeo nunca guarda "azul" ou "Nunito": guarda só QUAL kit usa.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Teste dos kits de marca e do desenho da camada (topo, título, legenda).
 // Desenha a prévia das marcas em testes/saida/ para conferir de olho.
 // Uso: node testes/testar-kits.mjs

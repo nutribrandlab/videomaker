@@ -17,9 +17,24 @@
     "appId": "br.su.videomaker",
     "productName": "Videomaker",
     "artifactName": "Videomaker.exe",
-    "directories": { "output": "dist" },
-    "files": ["main.js", "preload.js", "icone.png", "www/**/*", "package.json"],
-    "win": { "target": "portable", "icon": "icone.png" },
-    "portable": { "unpackDirName": "Videomaker" }
-  }
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "icone.png",
+      "www/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "icone.png"
+    },
+    "portable": {
+      "unpackDirName": "Videomaker"
+    }
+  },
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/nutribrandlab/videomaker"
 }

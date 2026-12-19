@@ -20,5 +20,7 @@
     "@fontsource/poppins": "^5.3.1",
     "@napi-rs/canvas": "^1.2.1"
   },
-  "type": "module"
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/nutribrandlab/videomaker"
 }

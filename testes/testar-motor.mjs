@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Teste do motor de vídeo no Node, com o mesmo FFmpeg (WebAssembly) do app.
 // Cria um vídeo deitado de 2 segundos e uma camada de marca, exporta em pé (9:16) e confere o resultado.
 // Uso: node testes/testar-motor.mjs
