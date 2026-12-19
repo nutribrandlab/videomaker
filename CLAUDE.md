@@ -11,3 +11,4 @@
 - O motor de vídeo é o FFmpeg em WebAssembly (`www/motor/`).
 - Repositório público: nunca pôr senhas, chaves, dados de pacientes ou arquivos pessoais aqui.
 - Versão Windows: `pc/` (Electron, .exe portátil). Usa a mesma pasta `www`.
+- Remoção de fundo: `www/recorte.js` (adaptado do Concat), `www/video-recortado.js` (quadro a quadro com WebCodecs + mp4-muxer), modelos em `www/modelos/`, ONNX Runtime em `www/ort/` (`npm run libs` atualiza ort e mp4-muxer).

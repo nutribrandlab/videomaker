@@ -12,6 +12,8 @@ const TESTE = process.argv.includes("--teste");
 const TIPOS = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".onnx": "application/octet-stream",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json",
   ".svg": "image/svg+xml",
@@ -119,11 +121,25 @@ function testar(janela) {
         const png = await new Promise((ok) => c.toBlob(ok, 'image/png'));
         const pronto = await new Motor(() => {}).exportar({ video: new File([video], 'teste.mp4'), camadaPNG: png, qualidade: 'rapida', encaixe: 'preencher', corFundo: '#FDF2F1' });
         const pc = window.videomakerPC ? await window.videomakerPC.pasta() : null;
-        return { kits, bytes: pronto.length, pc, versao: document.getElementById('versao').textContent };
+        // remoção de fundo: quadro a quadro com a IA, depois junta o som
+        const VR = await import('./video-recortado.js');
+        const { Motor: M2 } = await import('./motor.js');
+        const curto = new File([video], 'teste.mp4', { type: 'video/mp4' });
+        const camada = document.createElement('canvas'); camada.width = 360; camada.height = 640;
+        desenharCamadas(camada.getContext('2d'), 360, 640, K.kitsIniciais()[1], {}, { titulo: 'Fundo' });
+        const recortes = {};
+        for (const modelo of ['rapido', 'caprichado']) {
+          const t0 = Date.now();
+          const r = await VR.montarVideoRecortado({ arquivo: curto, W: 360, H: 640, fps: 10, encaixe: 'preencher', corFundo: '#05050B', modo: modelo === 'rapido' ? 'cor' : 'desfoque', modelo, camada });
+          const final = await new M2(() => {}).juntarSom({ imagem: r.bytes, video: curto, recodificar: r.mux !== 'avc' });
+          recortes[modelo] = { imagem: r.bytes.length, mux: r.mux, final: final.length, ms: Date.now() - t0 };
+        }
+        return { kits, bytes: pronto.length, pc, versao: document.getElementById('versao').textContent, recortes };
       })()`);
       clearTimeout(desistir);
       console.log("TESTE:", JSON.stringify(r), "erros:", JSON.stringify(erros));
-      const ok = r.kits.length >= 2 && r.bytes > 5000 && r.pc && erros.length === 0;
+      const ok = r.kits.length >= 2 && r.bytes > 5000 && r.pc && erros.length === 0 &&
+        r.recortes && r.recortes.rapido.final > 2000 && r.recortes.caprichado.final > 2000;
       console.log(ok ? "TESTE: tudo certo" : "TESTE: FALHOU");
       app.exit(ok ? 0 : 1);
     } catch (e) {

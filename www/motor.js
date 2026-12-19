@@ -29,6 +29,17 @@ export function duracaoDoRegistro(log) {
   return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] : 0;
 }
 
+// Junta a imagem já pronta (com o fundo trocado) com o som do vídeo original.
+// recodificar: true quando a imagem veio em VP9 (o Instagram prefere H.264).
+export function argumentosDeJuntarSom({ imagem, original, saida, recodificar, temSom }) {
+  const args = ["-hide_banner", "-y", "-i", imagem, "-i", original, "-map", "0:v"];
+  if (temSom !== false) args.push("-map", "1:a?", "-c:a", "aac", "-b:a", "128k");
+  if (recodificar) args.push("-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-pix_fmt", "yuv420p");
+  else args.push("-c:v", "copy");
+  args.push("-shortest", "-movflags", "+faststart", saida);
+  return args;
+}
+
 export class Motor {
   constructor(aoMudar) {
     this.aoMudar = aoMudar || (() => {});
@@ -95,6 +106,28 @@ export class Motor {
     }
     const bytes = await this.pedir("pegar", { caminho: "/out/pronto.mp4" });
     this.parar(); // libera a memória
+    return bytes;
+  }
+
+  // imagem: Uint8Array do MP4 só com imagem; video: o arquivo original (para o som)
+  async juntarSom({ imagem, video, recodificar }) {
+    await this.iniciar();
+    const ext = (/\.([a-z0-9]{2,5})$/i.exec(video.name || "") || [, "mp4"])[1].toLowerCase();
+    await this.pedir("entradas", {
+      arquivos: [
+        { blob: new Blob([imagem], { type: "video/mp4" }), nome: "imagem.mp4" },
+        { blob: video, nome: "original." + ext },
+      ],
+    });
+    const base = { imagem: "/in/imagem.mp4", original: "/in/original." + ext, saida: "/out/pronto.mp4", recodificar };
+    let r = await this.pedir("rodar", { args: argumentosDeJuntarSom(base) });
+    if (r.ret !== 0) r = await this.pedir("rodar", { args: argumentosDeJuntarSom({ ...base, temSom: false }) });
+    if (r.ret !== 0) {
+      this.parar();
+      throw new Error("O motor não conseguiu juntar o som.\n" + r.log.split("\n").slice(-6).join("\n"));
+    }
+    const bytes = await this.pedir("pegar", { caminho: "/out/pronto.mp4" });
+    this.parar();
     return bytes;
   }
 }

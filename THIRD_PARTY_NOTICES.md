@@ -15,6 +15,30 @@ de direitos autorais original e a indicação do que foi mudado, como a AGPL ped
 O nome e o logo do Concat não fazem parte da licença do código: o Videomaker tem nome e ícone próprios
 e não é um produto oficial do Concat.
 
+### Código trazido do Concat
+
+- `www/recorte.js`: adaptado de `src/crates/concat-vision/src/segment.rs` (commit 08b59d7),
+  SPDX-FileCopyrightText: 2026 Jareer Abdullah, AGPL-3.0-or-later. Reescrito em JavaScript para o
+  ONNX Runtime Web; o modelo de pessoa trabalha em 384 em vez de 512; a troca de fundo é feita no canvas.
+
+## Modelos de recorte de fundo (`www/modelos/`)
+
+- `selfie-segmentation.onnx`: MediaPipe Selfie Segmentation (Google), convertido para ONNX pela ONNX Community
+  (https://huggingface.co/onnx-community/mediapipe_selfie_segmentation). Apache License 2.0
+  (`www/modelos/LICENSE-selfie-Apache-2.0.txt`). Mesmo arquivo que o Concat usa.
+- `rvm-mobilenetv3.onnx`: Robust Video Matting, MobileNetV3, de Shanchuan Lin e colegas
+  (https://github.com/PeterL1n/RobustVideoMatting, release v1.0.0, SHA-256
+  88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828). GNU GPL-3.0
+  (`www/modelos/LICENSE-rvm-GPL-3.0.txt`).
+
+## ONNX Runtime Web (`www/ort/`)
+
+Microsoft, licença MIT (`www/ort/LICENSE.txt`). Roda os modelos de recorte no aparelho.
+
+## mp4-muxer (`www/lib/mp4-muxer.mjs`)
+
+Vanilagy, licença MIT (`www/lib/LICENSE-mp4-muxer.txt`). Junta os quadros prontos num MP4.
+
 ## FFmpeg (motor de vídeo)
 
 `www/motor/ffmpeg-core.js` e `www/motor/ffmpeg-core.wasm` são o @ffmpeg/core 0.12.10

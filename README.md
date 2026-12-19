@@ -24,6 +24,13 @@ As marcas do PC ficam guardadas no PC, separadas das do celular.
 5. **Prévia**: mostra o vídeo em pé (9:16) com o topo, o título e um exemplo de legenda no estilo da marca.
 6. **Exportar**: monta um MP4 em pé com o topo e o título da marca, em 720 x 1280 (rápido) ou 1080 x 1920. Pode fazer o mesmo vídeo em todas as marcas de uma vez. O arquivo sai como `nome - marca - versao Duet data.mp4` em Documentos › Videomaker, com botão de compartilhar.
 
+## Remoção de fundo (trazida do Concat)
+
+Em "Fundo do vídeo", dá para manter o fundo, trocar pela cor de fundo da marca ou desfocar.
+Dois recortes, os mesmos do Concat: **Rápido** (MediaPipe Selfie Segmentation) e **Caprichado**
+(Robust Video Matting, borda melhor no cabelo e sem piscar, bem mais lento).
+Tudo roda no aparelho, quadro a quadro, e o som original entra no final.
+
 ## Próximas etapas (do plano)
 
 2. Mais coisas nos kits (abertura e final, música, filtro de cor, montar kit a partir do Drive).

@@ -5,8 +5,9 @@
   "description": "Videomaker da Su: editor de vídeo com kits de marca, tudo no aparelho (versão Duet)",
   "scripts": {
     "fontes": "node copiar-fontes.cjs",
-    "testes": "node testes/testar-kits.mjs && node testes/testar-motor.mjs",
-    "sync": "cap sync android"
+    "testes": "node testes/testar-kits.mjs && node testes/testar-motor.mjs && node testes/testar-recorte.mjs",
+    "sync": "cap sync android",
+    "libs": "node copiar-libs.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
@@ -18,7 +19,9 @@
   "devDependencies": {
     "@fontsource/nunito": "^5.3.1",
     "@fontsource/poppins": "^5.3.1",
-    "@napi-rs/canvas": "^1.2.1"
+    "@napi-rs/canvas": "^1.2.1",
+    "mp4-muxer": "^5.2.2",
+    "onnxruntime-web": "^1.31.1"
   },
   "type": "module",
   "license": "AGPL-3.0-or-later",

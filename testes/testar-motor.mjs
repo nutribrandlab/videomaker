@@ -78,4 +78,22 @@ for (const encaixe of ["preencher", "inteiro"]) {
   const pronto = await new Motor(() => {}).exportar({ video: new File([mudo], "mudo.mp4"), camadaPNG: new Blob([camada]), qualidade: "rapida", encaixe: "preencher", corFundo: "#000000" });
   confere(pronto.length > 1000, "vídeo sem som também exporta");
 }
+// 5) juntar o som do original com uma imagem já pronta (como depois de tirar o fundo)
+{
+  const { argumentosDeJuntarSom } = await import(path.join(RAIZ, "motor.js"));
+  const j = argumentosDeJuntarSom({ imagem: "a", original: "b", saida: "c", recodificar: false }).join(" ");
+  confere(j.includes("-c:v copy") && j.includes("1:a?"), "juntar o som copia a imagem e pega o som do original");
+  const m3 = new Motor(() => {});
+  await m3.iniciar();
+  await m3.pedir("rodar", { args: ["-f", "lavfi", "-i", "testsrc=size=360x640:rate=30:duration=2", "-c:v", "libx264", "-preset", "ultrafast", "-an", "/out/so-imagem.mp4"] });
+  const soImagem = await m3.pedir("pegar", { caminho: "/out/so-imagem.mp4" });
+  m3.parar();
+  const pronto = await new Motor(() => {}).juntarSom({ imagem: soImagem, video: new File([deitado], "original.mp4") });
+  const conf = new Motor(() => {});
+  await conf.iniciar();
+  await conf.pedir("entradas", { arquivos: [{ blob: new Blob([pronto]), nome: "p.mp4" }] });
+  const info = await conf.pedir("rodar", { args: ["-i", "/in/p.mp4", "-f", "null", "-"] });
+  conf.parar();
+  confere(/360x640/.test(info.log) && /Audio: aac/.test(info.log), "a imagem pronta ganhou o som do vídeo original");
+}
 console.log("Tudo certo com o motor.");
