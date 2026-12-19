@@ -466,18 +466,30 @@ async function salvarVideo(bytes, nome) {
     return { url, onde: "Downloads do navegador" };
   }
   const caminho = "Videomaker/" + nome;
+  try {
+    await gravarEmPedacos(bytes, caminho, "DOCUMENTS");
+    const { uri } = await Arquivos.getUri({ path: caminho, directory: "DOCUMENTS" });
+    return { uri, onde: "Documentos › Videomaker" };
+  } catch (e) {
+    // se a pasta Documentos não deixar, guarda dentro do app e o botão Compartilhar salva onde você quiser
+    console.warn("Documentos não deixou salvar", e);
+    await gravarEmPedacos(bytes, caminho, "CACHE");
+    const { uri } = await Arquivos.getUri({ path: caminho, directory: "CACHE" });
+    return { uri, onde: "memória do app. Toque em Compartilhar para mandar para o Drive, Galeria ou Instagram" };
+  }
+}
+
+async function gravarEmPedacos(bytes, caminho, directory) {
   const PEDACO = 3 * 256 * 1024; // múltiplo de 3 para o base64 emendar certinho
   for (let i = 0; i < bytes.length; i += PEDACO) {
     const parte = bytes.subarray(i, Math.min(i + PEDACO, bytes.length));
     let bin = "";
     for (let j = 0; j < parte.length; j += 0x8000) bin += String.fromCharCode.apply(null, parte.subarray(j, j + 0x8000));
     const data = btoa(bin);
-    if (i === 0) await Arquivos.writeFile({ path: caminho, data, directory: "DOCUMENTS", recursive: true });
-    else await Arquivos.appendFile({ path: caminho, data, directory: "DOCUMENTS" });
+    if (i === 0) await Arquivos.writeFile({ path: caminho, data, directory, recursive: true });
+    else await Arquivos.appendFile({ path: caminho, data, directory });
     estado(`Salvando no celular… ${Math.round(((i + parte.length) / bytes.length) * 100)}%`);
   }
-  const { uri } = await Arquivos.getUri({ path: caminho, directory: "DOCUMENTS" });
-  return { uri, onde: "Documentos › Videomaker" };
 }
 
 function mostrarPronto(nome, salvo) {
