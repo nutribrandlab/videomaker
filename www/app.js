@@ -3,6 +3,8 @@
 import * as K from "./kits.js";
 import { desenharCamadas, LEGENDA_EXEMPLO, PALAVRA_EXEMPLO } from "./desenho.js";
 import { Motor, QUALIDADES } from "./motor.js";
+import { Recortador, TrocaDeFundo, tamanhoDoModelo } from "./recorte.js";
+import { montarVideoRecortado, aparelhoConsegue, desenharQuadro } from "./video-recortado.js";
 
 const $ = (id) => document.getElementById(id);
 const C = window.Capacitor;
@@ -104,16 +106,54 @@ async function refazerCamada() {
   if (!$("editor").hidden) desenharMini();
 }
 
-function desenharFundo(ctx, W, H) {
+// ---------------- recorte na prévia ----------------
+const recortadores = {};
+const trocaPrevia = new TrocaDeFundo((w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; });
+const fontePrevia = document.createElement("canvas");
+const compostoPrevia = document.createElement("canvas");
+let compostoPronto = false;
+let recortando = false;
+
+function recorteAtivo() {
+  return valorDoRadio("fundo") !== "nenhum";
+}
+
+async function recortadorDe(tipo) {
+  if (!recortadores[tipo]) recortadores[tipo] = Recortador.abrir(tipo).catch((e) => { delete recortadores[tipo]; throw e; });
+  return recortadores[tipo];
+}
+
+async function atualizarRecortePrevia() {
+  const v = $("video");
+  if (recortando || !recorteAtivo() || !videoArquivo || v.readyState < 2) return;
+  recortando = true;
+  try {
+    const W = previa.width, H = previa.height, kit = kitAtual(), tipo = valorDoRadio("recorte");
+    const rec = await recortadorDe(tipo);
+    fontePrevia.width = W; fontePrevia.height = H; compostoPrevia.width = W; compostoPrevia.height = H;
+    desenharQuadro(fontePrevia.getContext("2d"), v, W, H, valorDoRadio("encaixe"), K.corDoKit(kit, "fundo"));
+    const [mw, mh] = tamanhoDoModelo(tipo, W, H);
+    const m = await rec.mascara(trocaPrevia.pixelsParaModelo(fontePrevia, mw, mh), mw, mh);
+    trocaPrevia.compor(compostoPrevia.getContext("2d"), W, H, fontePrevia, m, mw, mh, valorDoRadio("fundo"), K.corDoKit(kit, "fundo"));
+    compostoPronto = true;
+    if (!rodando) desenharPrevia(true);
+  } catch (e) {
+    console.warn(e);
+    avisar("Não consegui abrir o recorte de fundo neste aparelho.");
+  } finally {
+    recortando = false;
+  }
+}
+
+function desenharFundo(ctx, W, H, semPedirRecorte) {
   const kit = kitAtual();
   const v = $("video");
-  if (videoArquivo && v.readyState >= 2 && v.videoWidth) {
-    const inteiro = valorDoRadio("encaixe") === "inteiro";
-    ctx.fillStyle = inteiro ? K.corDoKit(kit, "fundo") : "#000";
-    ctx.fillRect(0, 0, W, H);
-    const esc = inteiro ? Math.min(W / v.videoWidth, H / v.videoHeight) : Math.max(W / v.videoWidth, H / v.videoHeight);
-    const w = v.videoWidth * esc, h = v.videoHeight * esc;
-    ctx.drawImage(v, (W - w) / 2, (H - h) / 2, w, h);
+  if (videoArquivo && v.readyState >= 2 && v.videoWidth && recorteAtivo()) {
+    if (compostoPronto) ctx.drawImage(compostoPrevia, 0, 0, W, H);
+    else desenharQuadro(ctx, v, W, H, valorDoRadio("encaixe"), K.corDoKit(kit, "fundo"));
+    if (!semPedirRecorte) atualizarRecortePrevia();
+  } else if (videoArquivo && v.readyState >= 2 && v.videoWidth) {
+    desenharQuadro(ctx, v, W, H, valorDoRadio("encaixe"), K.corDoKit(kit, "fundo"));
   } else {
     // sem vídeo: um fundo com as cores da marca, para ver o kit
     const g = ctx.createLinearGradient(0, 0, W, H);
@@ -129,15 +169,15 @@ function desenharFundo(ctx, W, H) {
   }
 }
 
-function desenharPrevia() {
-  desenharFundo(pctx, previa.width, previa.height);
+function desenharPrevia(semPedirRecorte) {
+  desenharFundo(pctx, previa.width, previa.height, semPedirRecorte === true);
   if (camadaPronta) pctx.drawImage(camada, 0, 0);
 }
 
 function desenharMini() {
   const mini = $("previaMini");
   const m = mini.getContext("2d");
-  desenharFundo(m, mini.width, mini.height);
+  desenharFundo(m, mini.width, mini.height, true);
   m.drawImage(camada, 0, 0, mini.width, mini.height);
 }
 
@@ -421,7 +461,8 @@ $("escolherVideo").addEventListener("change", (e) => {
   v.onloadeddata = () => {
     v.currentTime = Math.min(0.5, (v.duration || 1) / 3);
   };
-  v.onseeked = () => desenharPrevia();
+  v.onseeked = () => { compostoPronto = false; desenharPrevia(); };
+  compostoPronto = false;
 });
 
 $("tocar").addEventListener("click", () => {
@@ -444,7 +485,15 @@ $("video").addEventListener("ended", () => {
 
 $("titulo").addEventListener("input", () => refazerCamada());
 $("mostrarLegenda").addEventListener("change", () => refazerCamada());
-document.querySelectorAll('input[name="encaixe"]').forEach((r) => r.addEventListener("change", desenharPrevia));
+document.querySelectorAll('input[name="encaixe"]').forEach((r) => r.addEventListener("change", () => { compostoPronto = false; desenharPrevia(); }));
+document.querySelectorAll('input[name="fundo"], input[name="recorte"]').forEach((r) =>
+  r.addEventListener("change", () => {
+    $("tipoRecorte").hidden = !recorteAtivo();
+    compostoPronto = false;
+    if (recorteAtivo() && !aparelhoConsegue()) avisar("Este aparelho mostra a prévia, mas talvez não consiga exportar com o fundo trocado.", 5000);
+    desenharPrevia();
+  })
+);
 
 // ---------------- exportar ----------------
 async function camadaParaExportar(kit, W, H) {
@@ -453,8 +502,9 @@ async function camadaParaExportar(kit, W, H) {
   c.width = W;
   c.height = H;
   desenharCamadas(c.getContext("2d"), W, H, kit, { logo: await logoDoKit(kit) }, { titulo: $("titulo").value });
-  return new Promise((ok) => c.toBlob(ok, "image/png"));
+  return c;
 }
+const paraPNG = (c) => new Promise((ok) => c.toBlob(ok, "image/png"));
 
 function estado(texto, fracao) {
   $("estado").textContent = texto;
@@ -548,7 +598,25 @@ $("exportar").addEventListener("click", async () => {
       const kit = lista[i];
       const tag = lista.length > 1 ? `${kit.nome} (${i + 1} de ${lista.length}): ` : "";
       estado(tag + "Preparando a marca…", 0);
-      const png = await camadaParaExportar(kit, q.W, q.H);
+      const camadaKit = await camadaParaExportar(kit, q.W, q.H);
+      const modoFundo = valorDoRadio("fundo");
+      let bytes;
+      if (modoFundo !== "nenhum") {
+        if (!aparelhoConsegue()) throw new Error("Este aparelho não consegue gravar o vídeo com o fundo trocado.");
+        const r = await montarVideoRecortado({
+          arquivo: videoArquivo, W: q.W, H: q.H, fps: 30, encaixe, corFundo: K.corDoKit(kit, "fundo"),
+          modo: modoFundo, modelo: valorDoRadio("recorte"), camada: camadaKit, parar: () => parado,
+          aoMudar: (d) => {
+            if (d.fase === "modelo") estado(tag + "Abrindo a IA de recorte…", 0);
+            if (d.fase === "quadros") estado(tag + `Tirando o fundo… quadro ${d.feito} de ${d.total}`, d.feito / d.total);
+          },
+        });
+        estado(tag + "Juntando o som…", 1);
+        motor = new Motor(() => {});
+        bytes = await motor.juntarSom({ imagem: r.bytes, video: videoArquivo, recodificar: r.mux !== "avc" });
+        motor = null;
+      } else {
+      const png = await paraPNG(camadaKit);
       motor = new Motor((d) => {
         if (d.fase === "carregando") estado(tag + `Abrindo o motor de vídeo… ${Math.round((d.veio / d.total) * 100)}%`, d.veio / d.total);
         if (d.fase === "progresso") {
@@ -557,8 +625,9 @@ $("exportar").addEventListener("click", async () => {
           estado(tag + `Montando o vídeo… ${Math.min(100, Math.round(f * 100))}%`, f);
         }
       });
-      const bytes = await motor.exportar({ video: videoArquivo, camadaPNG: png, qualidade, encaixe, corFundo: K.corDoKit(kit, "fundo") });
+      bytes = await motor.exportar({ video: videoArquivo, camadaPNG: png, qualidade, encaixe, corFundo: K.corDoKit(kit, "fundo") });
       motor = null;
+      }
       const nome = K.nomeDoArquivo(videoArquivo.name, kit);
       estado(tag + "Salvando…", 1);
       const salvo = await salvarVideo(bytes, nome);

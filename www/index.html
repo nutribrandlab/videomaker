@@ -49,6 +49,18 @@
       <label><input type="radio" name="encaixe" value="preencher" checked> Preencher a tela (corta as sobras)</label>
       <label><input type="radio" name="encaixe" value="inteiro"> Vídeo inteiro (completa com o fundo da marca)</label>
     </fieldset>
+    <fieldset class="opcoes">
+      <legend>Fundo do vídeo</legend>
+      <label><input type="radio" name="fundo" value="nenhum" checked> Manter o fundo original</label>
+      <label><input type="radio" name="fundo" value="cor"> Trocar pela cor de fundo da marca</label>
+      <label><input type="radio" name="fundo" value="desfoque"> Desfocar o fundo</label>
+    </fieldset>
+    <fieldset class="opcoes" id="tipoRecorte" hidden>
+      <legend>Recorte da pessoa</legend>
+      <label><input type="radio" name="recorte" value="rapido" checked> Rápido</label>
+      <label><input type="radio" name="recorte" value="caprichado"> Caprichado (borda melhor no cabelo, bem mais lento)</label>
+      <p class="dica" id="avisoRecorte">Tirar o fundo leva mais tempo para exportar, porque cada quadro passa pela IA no próprio aparelho.</p>
+    </fieldset>
     <label class="campo">Título no vídeo (opcional)
       <input type="text" id="titulo" maxlength="90" placeholder="ex.: 3 sinais de fome que o TDAH esconde">
     </label>
@@ -77,7 +89,7 @@
     <p><strong>Videomaker</strong> é software livre (licença GNU AGPL-3.0). O código inteiro está aqui:
       <a href="https://github.com/nutribrandlab/videomaker" target="_blank" rel="noopener">github.com/nutribrandlab/videomaker</a></p>
     <p>Powered By <a href="https://concatapp.com" target="_blank" rel="noopener">Concat</a>.
-      Motor de vídeo: FFmpeg. Fontes: Nunito e Poppins (OFL).</p>
+      Motor de vídeo: FFmpeg. Recorte: ONNX Runtime, MediaPipe Selfie Segmentation e Robust Video Matting. Fontes: Nunito e Poppins (OFL).</p>
   </section>
 </main>
 
