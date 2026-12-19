@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Copia as fontes livres (licença OFL) para dentro do app, para funcionar sem internet.
 // Uso: npm install && npm run fontes (copiar-fontes.cjs)
 const fs = require('fs');

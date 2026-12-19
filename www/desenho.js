@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Videomaker da Su (versão Duet) · desenha as camadas da marca por cima do vídeo:
 // o topo (nome, detalhe e logo), o título e o exemplo de legenda.
 // A mesma função desenha a prévia na tela e a camada que vai para o vídeo exportado,

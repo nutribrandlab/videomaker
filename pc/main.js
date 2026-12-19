@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Videomaker da Su para Windows (versão Duet).
 // Abre a mesma tela do app do celular (pasta www) numa janela própria.
 // Os vídeos prontos vão para a pasta Vídeos › Videomaker. Nada é apagado nem substituído.

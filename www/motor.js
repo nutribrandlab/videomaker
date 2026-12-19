@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Videomaker da Su (versão Duet) · conversa com o motor de vídeo (FFmpeg no aparelho).
 // Cada exportação usa um motor novo, para um erro não passar para o próximo vídeo.
 

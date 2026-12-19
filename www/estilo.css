@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
 /* Videomaker da Su (versão Duet) */
 @font-face { font-family: "Nunito"; font-weight: 400; src: url("fontes/nunito-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Nunito"; font-weight: 400; src: url("fontes/nunito-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -101,3 +102,6 @@ main { padding: 6px 14px; max-width: 640px; margin: 0 auto; display: grid; gap: 
 .guardadas li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; }
 
 .aviso { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--texto); color: #fff; padding: 12px 18px; border-radius: 14px; font-weight: 700; z-index: 20; max-width: 90vw; text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .2); }
+.sobre { font-size: .85rem; color: var(--suave); }
+.sobre p { margin: 6px 0; }
+.sobre a { color: var(--texto); font-weight: 700; }

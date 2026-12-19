@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Videomaker da Su (versão Duet) · a tela
 import * as K from "./kits.js";
 import { desenharCamadas, LEGENDA_EXEMPLO, PALAVRA_EXEMPLO } from "./desenho.js";

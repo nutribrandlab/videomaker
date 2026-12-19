@@ -40,10 +40,16 @@ As marcas do PC ficam guardadas no PC, separadas das do celular.
 - `www/index.html`, `www/estilo.css`, `www/app.js`: a tela.
 - `www/kits.js`: os kits de marca e onde ficam guardados.
 - `www/desenho.js`: desenha topo, título e legenda (o mesmo desenho na prévia e no vídeo exportado).
-- `www/motor.js`, `www/motor/`: o motor de vídeo, FFmpeg em WebAssembly ([@ffmpeg/core 0.12.10](https://github.com/ffmpegwasm/ffmpeg.wasm), licença GPL-2.0-or-later), igual ao do Cortador de vídeo.
+- `www/motor.js`, `www/motor/`: o motor de vídeo, FFmpeg em WebAssembly ([@ffmpeg/core 0.12.10](https://github.com/ffmpegwasm/ffmpeg.wasm), licença GPL-2.0-or-later).
 - `www/fontes/`: Nunito e Poppins (licença OFL).
 - `testes/`: `npm run testes` confere os kits, o desenho e uma exportação de verdade com o motor.
 - `android/`: o app Android (Capacitor). O GitHub monta o APK sozinho a cada envio para o main.
 - `pc/`: o app do Windows (Electron), que abre a mesma tela da pasta `www`. O GitHub testa num Windows e monta o .exe (`.github/workflows/pc.yml`).
 
-Escrito do zero. Inspirado em ideias de organização do editor Concat, sem usar código nem visual dele.
+## Licença
+
+Software livre sob a **GNU AGPL-3.0-or-later** (arquivo `LICENSE`). Avisos de terceiros em `THIRD_PARTY_NOTICES.md`.
+
+**Powered By Concat** ([concatapp.com](https://concatapp.com)). O Videomaker se inspira no editor livre [Concat](https://github.com/jub0t/Concat), de Jareer Abdullah, e pode trazer partes dele sob a mesma licença. Não é um produto oficial do Concat.
+
+Os nomes e logos TDAH Nutri e NB Lab nos kits de exemplo pertencem às suas donas e não fazem parte da licença do código.
