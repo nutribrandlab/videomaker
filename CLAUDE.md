@@ -10,3 +10,4 @@
 - Antes de enviar: `npm run testes`.
 - O motor de vídeo é o FFmpeg em WebAssembly (`www/motor/`), o mesmo do repo cortador-de-video da Su.
 - App separado do Santuário (repo meuapk); o botão no Santuário é feito lá, não aqui.
+- Versão Windows: `pc/` (Electron, .exe portátil via `.github/workflows/pc.yml`, release videomaker-pc). Usa a mesma pasta `www`.

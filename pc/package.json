@@ -1,0 +1,25 @@
+{
+  "name": "videomaker-pc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Videomaker da Su para Windows (versão Duet)",
+  "author": "Su (NB Lab)",
+  "main": "main.js",
+  "scripts": {
+    "teste": "electron . --teste",
+    "exe": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "br.su.videomaker",
+    "productName": "Videomaker",
+    "artifactName": "Videomaker.exe",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "icone.png", "www/**/*", "package.json"],
+    "win": { "target": "portable", "icon": "icone.png" },
+    "portable": { "unpackDirName": "Videomaker" }
+  }
+}

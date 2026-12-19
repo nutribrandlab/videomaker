@@ -9,6 +9,14 @@ https://github.com/nutribrandlab/videomaker/releases/download/videomaker/Videoma
 
 (precisa estar logada no GitHub). Para atualizar, é só instalar o APK novo por cima: as marcas, logos e fontes continuam.
 
+## Versão para Windows (.exe)
+
+https://github.com/nutribrandlab/videomaker/releases/download/videomaker-pc/Videomaker.exe
+
+É um arquivo só, não precisa instalar: dois cliques e abre. Os vídeos prontos vão para **Vídeos › Videomaker** (nada é substituído; nome repetido ganha (2), (3)...).
+Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o app é novo e não tem a assinatura paga da Microsoft.
+As marcas do PC ficam guardadas no PC, separadas das do celular.
+
 ## O que já faz (etapa 1)
 
 1. **Kits de marca**: TDAH Nutri e NB Lab já vêm prontos. Cada kit guarda 5 cores, fonte dos títulos, fonte dos textos, logo, topo (nome, detalhe como o CRN, logo), estilo do título e estilo da legenda.
@@ -36,5 +44,6 @@ https://github.com/nutribrandlab/videomaker/releases/download/videomaker/Videoma
 - `www/fontes/`: Nunito e Poppins (licença OFL).
 - `testes/`: `npm run testes` confere os kits, o desenho e uma exportação de verdade com o motor.
 - `android/`: o app Android (Capacitor). O GitHub monta o APK sozinho a cada envio para o main.
+- `pc/`: o app do Windows (Electron), que abre a mesma tela da pasta `www`. O GitHub testa num Windows e monta o .exe (`.github/workflows/pc.yml`).
 
 Escrito do zero. Inspirado em ideias de organização do editor Concat, sem usar código nem visual dele.
