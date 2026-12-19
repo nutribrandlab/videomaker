@@ -5,13 +5,11 @@ Tudo roda no celular: o vídeo não vai para servidor nenhum, e o vídeo origina
 
 ## Baixar o app
 
-https://github.com/nutribrandlab/videomaker/releases/download/videomaker/Videomaker.apk
-
-(precisa estar logada no GitHub). Para atualizar, é só instalar o APK novo por cima: as marcas, logos e fontes continuam.
+Os apps prontos (APK do Android e .exe do Windows) da Su são montados num lugar privado, com a chave dela.
+Quem quiser montar a partir deste código pode: veja `.github/workflows/testes.yml`, que monta o APK e o .exe
+(com a chave de teste comum do Android).
 
 ## Versão para Windows (.exe)
-
-https://github.com/nutribrandlab/videomaker/releases/download/videomaker-pc/Videomaker.exe
 
 É um arquivo só, não precisa instalar: dois cliques e abre. Os vídeos prontos vão para **Vídeos › Videomaker** (nada é substituído; nome repetido ganha (2), (3)...).
 Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o app é novo e não tem a assinatura paga da Microsoft.
@@ -43,8 +41,8 @@ As marcas do PC ficam guardadas no PC, separadas das do celular.
 - `www/motor.js`, `www/motor/`: o motor de vídeo, FFmpeg em WebAssembly ([@ffmpeg/core 0.12.10](https://github.com/ffmpegwasm/ffmpeg.wasm), licença GPL-2.0-or-later).
 - `www/fontes/`: Nunito e Poppins (licença OFL).
 - `testes/`: `npm run testes` confere os kits, o desenho e uma exportação de verdade com o motor.
-- `android/`: o app Android (Capacitor). O GitHub monta o APK sozinho a cada envio para o main.
-- `pc/`: o app do Windows (Electron), que abre a mesma tela da pasta `www`. O GitHub testa num Windows e monta o .exe (`.github/workflows/pc.yml`).
+- `android/`: o app Android (Capacitor).
+- `pc/`: o app do Windows (Electron), que abre a mesma tela da pasta `www`. O GitHub testa num Windows a cada envio (`.github/workflows/testes.yml`).
 
 ## Licença
 

@@ -1,0 +1,63 @@
+# Videomaker: o GitHub confere o código a cada envio. Aqui não se publica nenhum APK nem .exe
+# e não há chave nenhuma: os apps da Su são montados num repositório privado, à parte.
+name: Testes
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  celular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Peças do app
+        run: npm ci
+      - name: Conferir kits de marca e motor de vídeo
+        run: npm run testes
+      - name: Conferir que o APK monta (com a chave de teste comum do Android)
+        run: |
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: pc/package-lock.json
+      - name: Peças do app do PC
+        working-directory: pc
+        run: npm ci
+      - name: Testar a tela e o motor de vídeo num Windows de verdade
+        working-directory: pc
+        run: |
+          cp -r ../www ./www
+          npx electron . --teste
+      - name: Conferir que o .exe monta
+        working-directory: pc
+        run: npx electron-builder --win portable --x64 --publish never
