@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDF2F1">
+<title>Videomaker · versão Duet</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo-app">
+  <div>
+    <h1>Videomaker</h1>
+    <p class="versao" id="versao">versão Duet</p>
+  </div>
+</header>
+
+<main id="principal">
+  <!-- 1. Marca -->
+  <section class="cartao">
+    <h2><span class="num">1</span> Escolha a marca</h2>
+    <div class="kits" id="listaKits" role="radiogroup" aria-label="Marcas"></div>
+    <div class="linha">
+      <button class="botao suave" id="editarKit">✏️ Editar esta marca</button>
+      <button class="botao suave" id="novoKit">＋ Nova marca</button>
+    </div>
+  </section>
+
+  <!-- Prévia -->
+  <section class="cartao previa-cartao">
+    <div class="moldura" id="moldura">
+      <canvas id="previa" width="540" height="960" aria-label="Prévia do vídeo com a marca"></canvas>
+      <video id="video" playsinline muted preload="metadata" hidden></video>
+    </div>
+    <div class="linha centro">
+      <button class="botao suave" id="tocar" hidden>▶️ Tocar</button>
+      <label class="troca"><input type="checkbox" id="mostrarLegenda" checked> Mostrar exemplo de legenda</label>
+    </div>
+  </section>
+
+  <!-- 2. Vídeo -->
+  <section class="cartao">
+    <h2><span class="num">2</span> Coloque o vídeo</h2>
+    <label class="botao grande" for="escolherVideo">🎬 Escolher vídeo</label>
+    <input type="file" id="escolherVideo" accept="video/*" hidden>
+    <p class="dica" id="nomeVideo">Nenhum vídeo ainda. Seu vídeo original nunca é alterado.</p>
+    <fieldset class="opcoes">
+      <legend>Como o vídeo ocupa a tela</legend>
+      <label><input type="radio" name="encaixe" value="preencher" checked> Preencher a tela (corta as sobras)</label>
+      <label><input type="radio" name="encaixe" value="inteiro"> Vídeo inteiro (completa com o fundo da marca)</label>
+    </fieldset>
+    <label class="campo">Título no vídeo (opcional)
+      <input type="text" id="titulo" maxlength="90" placeholder="ex.: 3 sinais de fome que o TDAH esconde">
+    </label>
+  </section>
+
+  <!-- 3. Exportar -->
+  <section class="cartao">
+    <h2><span class="num">3</span> Exporte</h2>
+    <fieldset class="opcoes">
+      <legend>Qualidade</legend>
+      <label><input type="radio" name="qualidade" value="rapida" checked> Rápida (720 x 1280)</label>
+      <label><input type="radio" name="qualidade" value="alta"> Alta (1080 x 1920, demora mais)</label>
+    </fieldset>
+    <label class="troca"><input type="checkbox" id="todasMarcas"> Fazer também nas outras marcas</label>
+    <button class="botao grande principal" id="exportar" disabled>✨ Exportar versão Duet</button>
+    <div class="progresso" id="progresso" hidden>
+      <div class="barra"><div id="barra"></div></div>
+      <p id="estado">Preparando…</p>
+      <button class="botao suave" id="parar">Parar</button>
+    </div>
+    <ul class="prontos" id="prontos"></ul>
+  </section>
+</main>
+
+<!-- Editor do kit de marca -->
+<section class="editor" id="editor" hidden aria-label="Editar marca">
+  <div class="editor-topo">
+    <canvas id="previaMini" width="270" height="480" aria-hidden="true"></canvas>
+    <div class="editor-titulo">
+      <input type="text" id="kNome" maxlength="40" aria-label="Nome da marca">
+      <p class="dica">Tudo salva sozinho.</p>
+      <button class="botao principal" id="fecharEditor">Pronto</button>
+    </div>
+  </div>
+
+  <div class="editor-corpo">
+    <details open>
+      <summary>🎨 Cores</summary>
+      <div class="cores" id="kCores"></div>
+    </details>
+
+    <details>
+      <summary>🔤 Fontes</summary>
+      <label class="campo">Fonte dos títulos <select id="kFonteTitulo"></select></label>
+      <label class="campo">Fonte dos textos e legendas <select id="kFonteTexto"></select></label>
+      <label class="botao suave" for="kNovaFonte">＋ Adicionar uma fonte minha (.ttf, .otf, .woff)</label>
+      <input type="file" id="kNovaFonte" accept=".ttf,.otf,.woff,.woff2,font/*" hidden>
+      <p class="dica">Ex.: a Superbrain. A fonte fica guardada só no seu celular.</p>
+    </details>
+
+    <details>
+      <summary>🖼️ Logo</summary>
+      <div class="logo-linha">
+        <div class="logo-caixa" id="kLogoVer">sem logo</div>
+        <div>
+          <label class="botao suave" for="kNovoLogo">Trocar logo</label>
+          <input type="file" id="kNovoLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+          <button class="botao suave" id="kSemLogo">Sem logo</button>
+        </div>
+      </div>
+      <p class="dica">Dica: PNG sem fundo fica mais bonito.</p>
+    </details>
+
+    <details>
+      <summary>⬆️ Topo (nome e logo)</summary>
+      <label class="troca"><input type="checkbox" id="kTopoMostrar"> Mostrar o topo</label>
+      <label class="campo">Nome da marca no topo <input type="text" id="kTopoNome" maxlength="40"></label>
+      <label class="campo">Detalhe à direita <input type="text" id="kTopoDetalhe" maxlength="30" placeholder="ex.: CRN 3 12345"></label>
+      <label class="campo">Cor do texto <select id="kTopoCor" data-cor></select></label>
+      <label class="campo">Fundo do topo <select id="kTopoFundo" data-cor data-nenhum></select></label>
+      <label class="campo">Distância do alto da tela <input type="range" id="kTopoDist" min="0" max="30" step="1"></label>
+    </details>
+
+    <details>
+      <summary>🏷️ Título</summary>
+      <label class="campo">Cor do texto <select id="kTitCor" data-cor></select></label>
+      <label class="campo">Caixa atrás <select id="kTitFundo" data-cor data-nenhum></select></label>
+      <label class="troca"><input type="checkbox" id="kTitMaiusc"> TUDO EM MAIÚSCULAS</label>
+    </details>
+
+    <details>
+      <summary>💬 Legenda</summary>
+      <label class="campo">Fonte <select id="kLegFonte"><option value="texto">A dos textos</option><option value="titulo">A dos títulos</option></select></label>
+      <label class="campo">Cor das palavras <select id="kLegCor" data-cor></select></label>
+      <label class="campo">Cor da palavra em destaque <select id="kLegDestaque" data-cor></select></label>
+      <label class="campo">Contorno <select id="kLegContorno" data-cor data-nenhum></select></label>
+      <label class="campo">Caixa atrás <select id="kLegCaixa" data-cor data-nenhum></select></label>
+      <label class="campo">Posição <select id="kLegPosicao"><option value="baixo">Embaixo</option><option value="meio">No meio</option></select></label>
+      <label class="troca"><input type="checkbox" id="kLegMaiusc"> TUDO EM MAIÚSCULAS</label>
+      <p class="dica">As legendas automáticas chegam numa próxima etapa. Por enquanto você vê o exemplo.</p>
+    </details>
+
+    <div class="linha">
+      <button class="botao suave" id="kDuplicar">📄 Duplicar esta marca</button>
+      <button class="botao suave" id="kArquivar">📦 Guardar no arquivo</button>
+    </div>
+
+    <details id="arquivo">
+      <summary>📦 Marcas guardadas</summary>
+      <ul class="guardadas" id="listaGuardadas"></ul>
+    </details>
+  </div>
+</section>
+
+<div class="aviso" id="aviso" role="status" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

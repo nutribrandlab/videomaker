@@ -1,0 +1,40 @@
+# Videomaker da Su · versão Duet
+
+Editor de vídeo próprio da Su, feito para trocar de identidade visual com um toque.
+Tudo roda no celular: o vídeo não vai para servidor nenhum, e o vídeo original nunca é alterado.
+
+## Baixar o app
+
+https://github.com/nutribrandlab/videomaker/releases/download/videomaker/Videomaker.apk
+
+(precisa estar logada no GitHub). Para atualizar, é só instalar o APK novo por cima: as marcas, logos e fontes continuam.
+
+## O que já faz (etapa 1)
+
+1. **Kits de marca**: TDAH Nutri e NB Lab já vêm prontos. Cada kit guarda 5 cores, fonte dos títulos, fonte dos textos, logo, topo (nome, detalhe como o CRN, logo), estilo do título e estilo da legenda.
+2. **Trocar de marca com um toque**: o vídeo só sabe qual kit usa, então trocar o kit muda tudo de uma vez.
+3. **Criar, duplicar e guardar marcas**: "Nova marca", "Duplicar" e "Guardar no arquivo" (nada é apagado; dá para trazer de volta).
+4. **Fontes e logos seus**: dá para adicionar uma fonte sua (ex.: Superbrain) e trocar o logo. Ficam guardados só no celular.
+5. **Prévia**: mostra o vídeo em pé (9:16) com o topo, o título e um exemplo de legenda no estilo da marca.
+6. **Exportar**: monta um MP4 em pé com o topo e o título da marca, em 720 x 1280 (rápido) ou 1080 x 1920. Pode fazer o mesmo vídeo em todas as marcas de uma vez. O arquivo sai como `nome - marca - versao Duet data.mp4` em Documentos › Videomaker, com botão de compartilhar.
+
+## Próximas etapas (do plano)
+
+2. Mais coisas nos kits (abertura e final, música, filtro de cor, montar kit a partir do Drive).
+3. Linha do tempo simples: vários vídeos, cortar, mover, desfazer.
+4. Limpar o som do ar-condicionado e cortar pausas.
+5. Legendas automáticas em português no estilo do kit.
+6. Exportar mais rápido (se precisar, com ferramenta nativa do Android).
+7. Editar pelo texto, modelos com espaços, vídeo deitado virando em pé acompanhando a pessoa.
+
+## Arquivos
+
+- `www/index.html`, `www/estilo.css`, `www/app.js`: a tela.
+- `www/kits.js`: os kits de marca e onde ficam guardados.
+- `www/desenho.js`: desenha topo, título e legenda (o mesmo desenho na prévia e no vídeo exportado).
+- `www/motor.js`, `www/motor/`: o motor de vídeo, FFmpeg em WebAssembly ([@ffmpeg/core 0.12.10](https://github.com/ffmpegwasm/ffmpeg.wasm), licença GPL-2.0-or-later), igual ao do Cortador de vídeo.
+- `www/fontes/`: Nunito e Poppins (licença OFL).
+- `testes/`: `npm run testes` confere os kits, o desenho e uma exportação de verdade com o motor.
+- `android/`: o app Android (Capacitor). O GitHub monta o APK sozinho a cada envio para o main.
+
+Escrito do zero. Inspirado em ideias de organização do editor Concat, sem usar código nem visual dele.

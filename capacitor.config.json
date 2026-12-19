@@ -1,0 +1,8 @@
+{
+  "appId": "br.su.videomaker",
+  "appName": "Videomaker",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#fdf2f1"
+  }
+}

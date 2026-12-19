@@ -1,0 +1,103 @@
+/* Videomaker da Su (versão Duet) */
+@font-face { font-family: "Nunito"; font-weight: 400; src: url("fontes/nunito-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito"; font-weight: 400; src: url("fontes/nunito-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito"; font-weight: 700; src: url("fontes/nunito-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito"; font-weight: 700; src: url("fontes/nunito-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito"; font-weight: 800 900; src: url("fontes/nunito-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito"; font-weight: 800 900; src: url("fontes/nunito-latin-ext-900-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-weight: 400; src: url("fontes/poppins-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Poppins"; font-weight: 400; src: url("fontes/poppins-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-weight: 500 600; src: url("fontes/poppins-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Poppins"; font-weight: 500 600; src: url("fontes/poppins-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Poppins"; font-weight: 700 900; src: url("fontes/poppins-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Poppins"; font-weight: 700 900; src: url("fontes/poppins-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --fundo: #FDF2F1;
+  --cartao: #FFFFFF;
+  --texto: #515460;
+  --suave: #8A8D99;
+  --coral: #F5926C;
+  --amarelo: #F0E09E;
+  --lilas: #C6CBDF;
+  --borda: #EBDDDB;
+  --raio: 18px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fundo); color: var(--texto); font-family: "Nunito", system-ui, sans-serif; font-size: 17px; -webkit-tap-highlight-color: transparent; }
+body { padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)); }
+[hidden] { display: none !important; }
+
+.topo-app { padding: 18px 20px 6px; }
+.topo-app h1 { margin: 0; font-weight: 900; font-size: 1.6rem; letter-spacing: .2px; }
+.versao { margin: 2px 0 0; color: var(--suave); font-size: .82rem; }
+
+main { padding: 6px 14px; max-width: 640px; margin: 0 auto; display: grid; gap: 14px; }
+.cartao { background: var(--cartao); border-radius: var(--raio); padding: 16px; box-shadow: 0 2px 10px rgba(81, 84, 96, .07); }
+.cartao h2 { margin: 0 0 12px; font-size: 1.12rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--coral); color: #fff; font-size: .95rem; }
+
+.linha { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+.linha.centro { justify-content: center; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 14px; padding: 11px 16px; font: inherit; font-weight: 700; cursor: pointer; background: var(--lilas); color: var(--texto); min-height: 46px; }
+.botao.suave { background: #F4EEF0; }
+.botao.grande { width: 100%; font-size: 1.05rem; min-height: 54px; margin: 4px 0; }
+.botao.principal { background: var(--coral); color: #fff; }
+.botao:disabled { opacity: .45; cursor: default; }
+.botao:active:not(:disabled) { transform: scale(.98); }
+
+.kits { display: flex; flex-wrap: wrap; gap: 10px; }
+.kit { display: flex; align-items: center; gap: 10px; border: 2px solid var(--borda); background: #fff; border-radius: 16px; padding: 8px 14px 8px 8px; font: inherit; font-weight: 800; color: var(--texto); cursor: pointer; min-height: 52px; }
+.kit[aria-checked="true"] { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(245, 146, 108, .25); }
+.bolinhas { display: grid; grid-template-columns: repeat(3, 12px); gap: 3px; }
+.bolinhas i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .08); }
+
+.previa-cartao { padding: 12px; }
+.moldura { position: relative; margin: 0 auto; width: min(100%, calc(56vh * 9 / 16)); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #2b2d35; }
+.moldura canvas { width: 100%; height: 100%; display: block; }
+
+.troca { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-weight: 700; }
+.troca input { width: 22px; height: 22px; accent-color: var(--coral); }
+
+.opcoes { border: 0; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.opcoes legend { font-weight: 800; margin-bottom: 6px; padding: 0; }
+.opcoes label { display: flex; gap: 10px; align-items: center; }
+.opcoes input { width: 20px; height: 20px; accent-color: var(--coral); }
+
+.campo { display: grid; gap: 6px; margin: 12px 0; font-weight: 700; }
+.campo input[type="text"], .campo select { font: inherit; font-weight: 600; color: var(--texto); border: 2px solid var(--borda); border-radius: 12px; padding: 10px 12px; background: #fff; min-height: 46px; }
+.campo input[type="range"] { accent-color: var(--coral); }
+.dica { color: var(--suave); font-size: .88rem; margin: 6px 0; }
+
+.progresso { margin-top: 12px; }
+.barra { height: 14px; background: #F4EEF0; border-radius: 10px; overflow: hidden; }
+.barra div { height: 100%; width: 0; background: var(--coral); transition: width .3s; }
+.progresso p { margin: 8px 0; font-weight: 700; }
+
+.prontos { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.prontos li { background: #F8F5F6; border-radius: 14px; padding: 12px; }
+.prontos .nome { font-weight: 800; word-break: break-word; }
+.prontos .linha { margin-top: 8px; }
+
+/* Editor */
+.editor { position: fixed; inset: 0; background: var(--fundo); z-index: 10; overflow-y: auto; padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+.editor-topo { position: sticky; top: 0; z-index: 2; display: flex; gap: 14px; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; background: var(--fundo); border-bottom: 1px solid var(--borda); }
+.editor-topo canvas { width: 96px; height: 171px; border-radius: 10px; background: #2b2d35; flex: none; }
+.editor-titulo { flex: 1; display: grid; gap: 6px; }
+.editor-titulo input { font: inherit; font-size: 1.2rem; font-weight: 900; color: var(--texto); border: 2px solid var(--borda); border-radius: 12px; padding: 8px 10px; background: #fff; width: 100%; }
+.editor-corpo { padding: 6px 14px; max-width: 640px; margin: 0 auto; }
+.editor details { background: #fff; border-radius: var(--raio); padding: 4px 16px; margin: 12px 0; }
+.editor summary { font-weight: 800; padding: 12px 0; cursor: pointer; font-size: 1.05rem; }
+.cores { display: grid; gap: 10px; padding-bottom: 12px; }
+.cor { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.cor input[type="color"] { width: 52px; height: 44px; border: 2px solid var(--borda); border-radius: 12px; padding: 2px; background: #fff; }
+.cor code { color: var(--suave); font-size: .85rem; }
+.logo-linha { display: flex; gap: 14px; align-items: center; }
+.logo-linha > div:last-child { display: grid; gap: 8px; }
+.logo-caixa { width: 90px; height: 90px; border-radius: 14px; background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 16px 16px; display: grid; place-items: center; color: var(--suave); font-size: .8rem; overflow: hidden; }
+.logo-caixa img { max-width: 80px; max-height: 80px; }
+.guardadas { list-style: none; padding: 0 0 12px; margin: 0; display: grid; gap: 8px; }
+.guardadas li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; }
+
+.aviso { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--texto); color: #fff; padding: 12px 18px; border-radius: 14px; font-weight: 700; z-index: 20; max-width: 90vw; text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .2); }
